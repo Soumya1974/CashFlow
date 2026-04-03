@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Logo from '../assets/Logo.svg';
-import toast from 'react-hot-toast';
+import toast, {Toaster} from 'react-hot-toast';
 import DarkVeil from "./DarkVeil";
 import './LoginComponent.css'
 
@@ -26,16 +26,40 @@ export default function LoginComponent({ onLogin }) {
     return (
         <div className="min-h-screen w-full flex items-center justify-center bg-gray-300 px-4 py-10">
 
+            <Toaster
+                position="top-right"
+                toastOptions={{
+                    duration: 3000,
+                    style: {
+                        background: "#363636",
+                        color: "#FFF",
+                        borderRadius: "8px",
+                    },
+                    success: {
+                        iconTheme: {
+                            primary: "#10B981",
+                            secondary: "#FFF"
+                        },
+                    },
+                    error: {
+                        iconTheme: {
+                            primary: "#EF4444",
+                            secondary: "#FFF"
+                        },
+                    },
+                }}
+            />
+
             <div className='absolute inset-0 z-0 contain-content'>
-                    <DarkVeil
-                        hueShift={55}
-                        noiseIntensity={0}
-                        scanlineIntensity={1}
-                        speed={0.5}
-                        scanlineFrequency={0}
-                        warpAmount={0}
-                        resolutionScale={1}
-                    />
+                <DarkVeil
+                    hueShift={55}
+                    noiseIntensity={0}
+                    scanlineIntensity={1}
+                    speed={0.5}
+                    scanlineFrequency={0}
+                    warpAmount={0}
+                    resolutionScale={1}
+                />
             </div>
 
             <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl p-8 
@@ -75,14 +99,13 @@ export default function LoginComponent({ onLogin }) {
                                 // setName(e.target.value);
                                 const val = e.target.value;
                                 if (/[0-9]/.test(val)) {
-                                    toast.error("Numbers are not allowed");
+                                    setError(true);
+                                    toast.error("Digits are not permited");
                                     return;
-                                }
-                                else if (error) {
-                                    setError(false)
                                 }
                                 else {
                                     setName(val);
+                                    setError(false);
                                 }
                             }}
                             onKeyDown={(e) => e.key === "Enter" && handleLogin()}
