@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Logo from '../assets/Logo.svg';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import DarkVeil from "./DarkVeil";
+import './LoginComponent.css'
 
 const KEY = "app_user_name";
 
@@ -25,40 +26,16 @@ export default function LoginComponent({ onLogin }) {
     return (
         <div className="min-h-screen w-full flex items-center justify-center bg-gray-300 px-4 py-10">
 
-            <Toaster
-
-                position="top-right"
-                toastOptions={{
-                    duration: 3000,
-                    style: {
-                        background: "#363636",
-                        color: "#FFF",
-                        borderRadius: "8px",
-                    },
-                    success: {
-                        iconTheme: {
-                            primary: "#10B981",
-                            secondary: "#FFF"
-                        },
-                    },
-                    error: {
-                        iconTheme: {
-                            primary: "#EF4444",
-                            secondary: "#FFF"
-                        },
-                    },
-                }}
-            />
-
             <div className='absolute inset-0 z-0 contain-content'>
-                <DarkVeil
-                    hueShift={0}
-                    noiseIntensity={0}
-                    scanlineIntensity={0}
-                    speed={0.5}
-                    scanlineFrequency={0}
-                    warpAmount={0}
-                />
+                    <DarkVeil
+                        hueShift={55}
+                        noiseIntensity={0}
+                        scanlineIntensity={1}
+                        speed={0.5}
+                        scanlineFrequency={0}
+                        warpAmount={0}
+                        resolutionScale={1}
+                    />
             </div>
 
             <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl p-8 
@@ -77,6 +54,7 @@ export default function LoginComponent({ onLogin }) {
                     <span className="inline-block text-xs font-medium text-gray-500 tracking-widest uppercase bg-expense-light border border-gray-200 rounded-full px-3 py-1 mb-5">
                         Welcome to Cashflow
                     </span>
+                    <span className="about-hero-deco" aria-hidden>₹</span>
                     <h1 className="text-3xl font-semibold text-gray-900 leading-snug mb-1">
                         Sign in to
                         <br />
@@ -94,8 +72,18 @@ export default function LoginComponent({ onLogin }) {
                             type="text"
                             value={name}
                             onChange={(e) => {
-                                setName(e.target.value);
-                                if (error) setError(false);
+                                // setName(e.target.value);
+                                const val = e.target.value;
+                                if (/[0-9]/.test(val)) {
+                                    toast.error("Numbers are not allowed");
+                                    return;
+                                }
+                                else if (error) {
+                                    setError(false)
+                                }
+                                else {
+                                    setName(val);
+                                }
                             }}
                             onKeyDown={(e) => e.key === "Enter" && handleLogin()}
                             placeholder="Let us know your name"

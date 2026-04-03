@@ -7,10 +7,9 @@ const NavButtons = () => {
     const { handleLogout } = useContext(AuthContext);
 
     const linkClass = ({ isActive }) =>
-        `flex items-center transition-all duration-200 md:hover:scale-105 text-sm sm:text-base ${
-            isActive
-                ? 'md:border md:border-expense text-black md:rounded md:px-2.5 md:py-1'
-                : 'text-expense-dark font-semibold'
+        `flex items-center transition-all duration-200 md:hover:scale-105 text-sm sm:text-base ${isActive
+            ? 'md:border-2 md:border-expense font-bold text-black md:rounded-lg md:px-10 md:py-1.5'
+            : 'text-expense-dark font-semibold'
         }`;
 
     return (

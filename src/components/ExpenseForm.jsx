@@ -81,7 +81,18 @@ const ExpenseForm = () => {
             id='description'
             placeholder='Spend on?'
             value={description}
-            onChange={(e) => setDiscription(e.target.value)}
+            onChange={
+              (e) => {
+                const getDesc = (e.target.value);
+                if (/[0-9]/.test(getDesc)) {
+                  toast.error("Numbers are not allowed");
+                  return;
+                }
+                else{
+                  setDiscription(getDesc);
+                }
+              }
+            }
             className='w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring focus:ring-expense-light focus:border-transparent duration-200 hover:border-gray-500'
             disabled={isSubmitting}
           />

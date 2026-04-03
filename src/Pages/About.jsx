@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Header from "../components/Header";
+import DarkVeil from "../components/DarkVeil";
 
 const About = () => {
   const sectionRefs = useRef([]);
@@ -35,7 +36,7 @@ const About = () => {
           min-height: 100vh;
           background-color: #B0E4CC;
           font-family: 'DM Sans', sans-serif;
-          color: #1a1714;
+          color: black;
           padding: 0;
           overflow-x: hidden;
           position: relative;
@@ -61,23 +62,8 @@ const About = () => {
           text-align: left;
           margin-bottom: 72px;
           padding-bottom: 48px;
-          border-bottom: 2px solid #1a1714;
+          border-bottom: 2px solid white;
           position: relative;
-        }
-
-        .about-eyebrow {
-          display: inline-block;
-          font-family: 'DM Sans', sans-serif;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: black;
-          background: #B0E4CC;
-          border: 1px solid black;
-          padding: 5px 14px;
-          border-radius: 2px;
-          margin-bottom: 28px;
         }
 
         .about-title {
@@ -86,7 +72,7 @@ const About = () => {
           font-weight: 900;
           line-height: 0.92;
           letter-spacing: -0.03em;
-          color: #1a1714;
+          color: white;
           margin: 0 0 28px;
         }
 
@@ -99,7 +85,7 @@ const About = () => {
           font-size: 16px;
           font-weight: 300;
           line-height: 1.7;
-          color: #5a4d3e;
+          color: white;
           max-width: 520px;
         }
 
@@ -107,13 +93,14 @@ const About = () => {
           position: absolute;
           right: 0;
           top: 0;
-          font-size: 120px;
+          font-size: 250px;
           line-height: 1;
-          opacity: 0.07;
+          opacity: 0.09;
           font-family: 'Playfair Display', serif;
           font-weight: 900;
           pointer-events: none;
-          color: #1a1714;
+          color: white;
+          z-index: 1;
         }
 
         .fade-up {
@@ -133,7 +120,7 @@ const About = () => {
           gap: 0 48px;
           margin-bottom: 56px;
           padding-bottom: 56px;
-          border-bottom: 1px solid black;
+          border-bottom: 1px solid white;
           align-items: start;
         }
 
@@ -153,7 +140,7 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: black;
+          color: white;
           margin-bottom: 6px;
         }
 
@@ -162,7 +149,7 @@ const About = () => {
           font-size: 20px;
           font-weight: 700;
           line-height: 1.2;
-          color: #1a1714;
+          color: white;
           margin: 0;
         }
 
@@ -174,7 +161,7 @@ const About = () => {
           font-size: 15px;
           font-weight: 300;
           line-height: 1.8;
-          color: #4a3d30;
+          color: white;
           margin: 0 0 16px;
         }
 
@@ -195,21 +182,21 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.06em;
           padding: 5px 13px;
-          border: 1.5px solid #1a1714;
+          border: 1.5px solid gray;
           border-radius: 100px;
           background: transparent;
-          color: #1a1714;
+          color: white;
           transition: background 0.2s, color 0.2s;
         }
 
         .tag:hover {
           background: #1a1714;
-          color: #f5f0e8;
+          color: #285A48;
         }
 
         /* ─── Credit card ─── */
         .credit-card {
-          background: #408A71;
+          background: #285A48;
           color: #f5f0e8;
           border-radius: 4px;
           padding: 32px 36px;
@@ -234,7 +221,7 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: black;
+          color: white;
           margin-bottom: 12px;
           display: block;
         }
@@ -260,7 +247,7 @@ const About = () => {
           gap: 8px;
           font-size: 13px;
           font-weight: 500;
-          color: black;
+          color: white;
           text-decoration: none;
           border: 1px solid rgba(245, 240, 232, 0.25);
           padding: 9px 18px;
@@ -291,7 +278,7 @@ const About = () => {
         .stamp-line {
           flex: 1;
           height: 1px;
-          background: black;
+          background: white;
         }
 
         .stamp-text {
@@ -299,7 +286,7 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.2em;
           text-transform: uppercase;
-          color: #285A48;
+          color: white;
           white-space: nowrap;
         }
 
@@ -343,7 +330,21 @@ const About = () => {
 
       <div className="about-root">
 
-        <Header />
+        <div className='absolute inset-0 z-0'>
+          <DarkVeil
+            hueShift={55}
+            noiseIntensity={0}
+            scanlineIntensity={1}
+            speed={0.5}
+            scanlineFrequency={0}
+            warpAmount={0}
+            resolutionScale={1}
+          />
+        </div>
+
+        <div className="relative z-10">
+          <Header />
+        </div>
         <div className="about-content">
 
           <header className="about-hero fade-up visible">

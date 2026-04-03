@@ -3,8 +3,16 @@ import { createContext, useContext, useReducer, useEffect } from 'react'
 
 const ExpenseContext = createContext();
 
+const getStoredExpenses = () => {
+    try {
+        return JSON.parse(localStorage.getItem("expenses") || "[]");
+    } catch {
+        return [];
+    }
+};
+
 const initialState = {
-    expenses: JSON.parse(localStorage.getItem("expenses")) || [],
+    expenses: getStoredExpenses(),
     loading: false,
     error: null,
 };
@@ -63,11 +71,11 @@ export const ExpenseProvider = ({ children }) => {
         },
 
         deleteExpense: (id) => {
-            dispatch({ type: "DELETE_EXPENSE", payload: {id}});
+            dispatch({ type: "DELETE_EXPENSE", payload: { id } });
         },
 
         updateExpense: (expense) => {
-            dispatch({ type: "UPDATE_EXPENSE", payload: expense});
+            dispatch({ type: "UPDATE_EXPENSE", payload: expense });
         }
 
     };
@@ -84,10 +92,10 @@ export const ExpenseProvider = ({ children }) => {
 export const useExpenses = () => {
     const context = useContext(ExpenseContext);
 
-    if(context === undefined){
+    if (context === undefined) {
         throw new Error("useExpenses must be used within an ExpenseProvider");
     }
-    else{
+    else {
         return context;
     }
 }
