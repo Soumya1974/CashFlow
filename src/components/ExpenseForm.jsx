@@ -64,7 +64,7 @@ const ExpenseForm = () => {
 
   return (
 
-    <div className='bg-white rounded-lg shadow-md p-6 w-full mx-auto max-w-md'>
+    <div className='bg-white rounded-lg shadow-md p-6 w-full mx-auto max-w-md animate-[fadeIn_0.6s_ease-out_forwards]'>
 
       <h2 className='text-lg md:text-2xl font-semibold text-expense-dark mb-6 text-center'>Add Expense</h2>
 

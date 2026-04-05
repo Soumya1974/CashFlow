@@ -33,7 +33,7 @@ const ExpenseList = () => {
     return (
         <div className='w-full'>
             <div className='flex justify-between items-center mb-4'>
-                <h2 className='text-[5vw] md:text-2xl font-semibold text-white'>
+                <h2 className='text-[5vw] md:text-2xl font-semibold text-expense-dark'>
                     Transations
                 </h2>
                 <select

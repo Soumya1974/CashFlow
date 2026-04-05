@@ -50,18 +50,6 @@ export default function LoginComponent({ onLogin }) {
                 }}
             />
 
-            <div className='absolute inset-0 z-0 contain-content'>
-                <DarkVeil
-                    hueShift={55}
-                    noiseIntensity={0}
-                    scanlineIntensity={1}
-                    speed={0.5}
-                    scanlineFrequency={0}
-                    warpAmount={0}
-                    resolutionScale={1}
-                />
-            </div>
-
             <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl p-8 
      relative overflow-hidden shadow-sm fadeInUp z-10">
 
@@ -111,7 +99,7 @@ export default function LoginComponent({ onLogin }) {
                             onKeyDown={(e) => e.key === "Enter" && handleLogin()}
                             placeholder="Let us know your name"
                             autoComplete="name"
-                            className={`w-full px-4 py-3 rounded-lg bg-expense-light border text-gray-900 text-sm placeholder-gray-500 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-expense-light duration-200 ${error ? "border-red-400" : "border-gray-200"
+                            className={`w-full px-4 py-3 rounded-lg bg-expense-light border text-gray-900 text-sm placeholder-gray-500 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-expense-light duration-200 hover:scale-102 ${error ? "border-red-400" : "border-gray-200"
                                 }`}
                         />
                         {error && (

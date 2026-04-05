@@ -8,7 +8,7 @@ const NavButtons = () => {
 
     const linkClass = ({ isActive }) =>
         `flex items-center transition-all duration-200 md:hover:scale-105 text-sm sm:text-base ${isActive
-            ? 'md:border-2 md:border-expense font-bold text-black md:rounded-lg md:px-10 md:py-1.5'
+            ? 'md:bg-gray-200 font-bold text-black md:rounded-lg md:px-10 md:py-3'
             : 'text-expense-dark font-semibold'
         }`;
 

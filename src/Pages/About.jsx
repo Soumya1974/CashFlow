@@ -34,7 +34,6 @@ const About = () => {
 
         .about-root {
           min-height: 100vh;
-          background-color: #B0E4CC;
           font-family: 'DM Sans', sans-serif;
           color: black;
           padding: 0;
@@ -62,7 +61,7 @@ const About = () => {
           text-align: left;
           margin-bottom: 72px;
           padding-bottom: 48px;
-          border-bottom: 2px solid white;
+          border-bottom: 2px solid #787276;
           position: relative;
         }
 
@@ -72,7 +71,7 @@ const About = () => {
           font-weight: 900;
           line-height: 0.92;
           letter-spacing: -0.03em;
-          color: white;
+          color: #787276;
           margin: 0 0 28px;
         }
 
@@ -85,7 +84,7 @@ const About = () => {
           font-size: 16px;
           font-weight: 300;
           line-height: 1.7;
-          color: white;
+          color: #787276;
           max-width: 520px;
         }
 
@@ -99,7 +98,7 @@ const About = () => {
           font-family: 'Playfair Display', serif;
           font-weight: 900;
           pointer-events: none;
-          color: white;
+          color: #3B444B;
           z-index: 1;
         }
 
@@ -120,7 +119,7 @@ const About = () => {
           gap: 0 48px;
           margin-bottom: 56px;
           padding-bottom: 56px;
-          border-bottom: 1px solid white;
+          border-bottom: 1px solid #3B444B;
           align-items: start;
         }
 
@@ -140,7 +139,7 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: white;
+          color: #3B444B;
           margin-bottom: 6px;
         }
 
@@ -149,7 +148,7 @@ const About = () => {
           font-size: 20px;
           font-weight: 700;
           line-height: 1.2;
-          color: white;
+          color: #3B444B;
           margin: 0;
         }
 
@@ -161,7 +160,7 @@ const About = () => {
           font-size: 15px;
           font-weight: 300;
           line-height: 1.8;
-          color: white;
+          color: #787276;
           margin: 0 0 16px;
         }
 
@@ -185,25 +184,16 @@ const About = () => {
           border: 1.5px solid gray;
           border-radius: 100px;
           background: transparent;
-          color: white;
+          color: gray;
           transition: background 0.2s, color 0.2s;
         }
 
         .tag:hover {
-          background: #1a1714;
-          color: #285A48;
+          background: #3B444B;
+          color: white;
         }
 
         /* ─── Credit card ─── */
-        .credit-card {
-          background: #285A48;
-          color: #f5f0e8;
-          border-radius: 4px;
-          padding: 32px 36px;
-          margin-top: 8px;
-          position: relative;
-          overflow: hidden;
-        }
 
         .credit-card::before {
           content: '❝';
@@ -221,7 +211,7 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: white;
+          color: #3B444B;
           margin-bottom: 12px;
           display: block;
         }
@@ -247,7 +237,7 @@ const About = () => {
           gap: 8px;
           font-size: 13px;
           font-weight: 500;
-          color: white;
+          color: #3B444B;
           text-decoration: none;
           border: 1px solid rgba(245, 240, 232, 0.25);
           padding: 9px 18px;
@@ -278,7 +268,7 @@ const About = () => {
         .stamp-line {
           flex: 1;
           height: 1px;
-          background: white;
+          background: #3B444B;
         }
 
         .stamp-text {
@@ -286,7 +276,7 @@ const About = () => {
           font-weight: 500;
           letter-spacing: 0.2em;
           text-transform: uppercase;
-          color: white;
+          color: #285A48;
           white-space: nowrap;
         }
 
@@ -328,19 +318,7 @@ const About = () => {
         }
       `}</style>
 
-      <div className="about-root">
-
-        <div className='absolute inset-0 z-0'>
-          <DarkVeil
-            hueShift={55}
-            noiseIntensity={0}
-            scanlineIntensity={1}
-            speed={0.5}
-            scanlineFrequency={0}
-            warpAmount={0}
-            resolutionScale={1}
-          />
-        </div>
+      <div className="about-root bg-gray-300">
 
         <div className="relative z-10">
           <Header />
@@ -424,9 +402,6 @@ const About = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
                   View YouTube Channel
                 </a>
               </div>
