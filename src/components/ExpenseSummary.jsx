@@ -44,7 +44,7 @@ const ExpenseSummary = () => {
                 `}
             </style>
             
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-6 z-10'>
+            <div className='grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-6 z-10'>
 
                 <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg 
                 opacity-0 animate-[fadeIn_0.6s_ease-out_forwards]">
